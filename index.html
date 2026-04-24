@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iconic</title>
+
+<style>
+body {
+    background: #101014;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+  button,
+        .cta button,
+        .enterbtn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            /* border: 1px solid white; */
+            background: #000;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.3s, border-color 0.3s, background 0.3s;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        button::before,
+        .cta button::before,
+        .enterbtn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgb(0, 0, 0), transparent);
+            transition: left 2s;
+        }
+
+        button:hover::before,
+        .cta button:hover::before,
+        .enterbtn:hover::before {
+            left: 100%;
+        }
+
+  
+</style>
+
+</head>
+
+<body>
+
+<button class="enterbtn">
+    <span>Enter</span>
+</button>
+<script defer>
+    
+    document.querySelector('.enterbtn').addEventListener('click', () => {
+        window.location.href = 'loader.html?next=intro.html';
+    });
+
+    
+</script>
+</body>
+</html>

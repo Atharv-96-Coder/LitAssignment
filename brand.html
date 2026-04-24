@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+         <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <title>Brand Partnership</title>
+
+    <style>
+        body {
+            margin: 0;
+                       font-family: 'Playfair Display', serif;
+
+            background: #000;
+            color: #fff;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            position: relative;
+        }
+
+        .hero video {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+        }
+
+        .hero p {
+            max-width: 600px;
+            opacity: 0.7;
+        }
+
+      
+        .section {
+            padding: 100px 60px;
+            text-align: center;
+        }
+
+         .options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 60px;
+        }
+        .benefits {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .box {
+            width: 260px;
+            padding: 30px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+
+
+        .box:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(to left,
+                    rgba(183, 83, 83, 0.025),
+                    rgba(4, 60, 38, 0.348));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+
+            border-right: 1px groove rgba(7, 83, 36, 0.553);
+        }
+
+        .box h3 {
+            transition: all 0.3s ease;
+        }
+
+        .box p {
+            transition: all 0.3s ease;
+        }
+
+        .box:hover h3 {
+
+            background: linear-gradient(90deg, #ffffff, rgba(4, 60, 38, 0.348));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .box:hover p {
+            color: #bbb;
+        }
+
+
+
+        .card {
+            width: 300px;
+            padding: 30px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(to left,
+                    rgba(183, 83, 83, 0.025),
+                    rgba(4, 60, 38, 0.348));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+
+            border-right: 1px groove rgba(7, 83, 36, 0.553);
+
+        }
+
+        .card h3 {
+            transition: all 0.3s ease;
+        }
+
+        .card p {
+            transition: all 0.3s ease;
+        }
+
+        .card:hover h3 {
+
+            background: linear-gradient(90deg, #ffffff, rgba(4, 60, 38, 0.348));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card:hover p {
+            color: #bbb;
+        }
+
+
+        .cta {
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+        }
+
+        .cta button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            /* border: 1px solid white; */
+            background: #000;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.3s, border-color 0.3s, background 0.3s;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .cta button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgb(0, 0, 0), transparent);
+            transition: left 1.6s;
+        }
+
+        .cta button:hover::before {
+            left: 100%;
+        }
+
+        .cta button:hover {
+            color: #fff;
+            border-color: #000000;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.10) 35%, rgba(0, 0, 0, 0.95) 100%);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2), 0 0 60px rgba(13, 0, 0, 0.1);
+        }
+        .imgcontainer {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.6;
+            pointer-events: none;
+            margin: 0;
+            transition: opacity 0.8s ease-in-out;
+                filter: brightness(.55) ;
+        }
+
+        
+    </style>
+</head>
+
+<body>
+
+
+    <section class="hero">
+        <video autoplay muted loop src="assets/brand-video.mp4"></video>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>Brand Partnerships</h1>
+            <p>Collaborate with a global destination and create impactful brand experiences.</p>
+        </div>
+    </section>
+
+
+    <section class="section">
+        <div class="imgcontainer"></div>
+        <h2>Why Partner With Us</h2>
+
+        <div class="benefits">
+            <div class="box massive">
+                <h3>Massive Exposure</h3>
+                <p>Reach millions of visitors across diverse audiences.</p>
+            </div>
+
+            <div class="box positioning">
+                <h3>Premium Positioning</h3>
+                <p>Align your brand with a world-class luxury destination.</p>
+            </div>
+
+            <div class="box engagement">
+                <h3>High Engagement</h3>
+                <p>Create immersive experiences that connect with customers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERSHIP TYPES -->
+    <section class="section">
+        <h2>Partnership Opportunities</h2>
+
+        <div class="options">
+            <div class="card">
+                <h3>Event Sponsorship</h3>
+                <p>Be part of global events, launches, and live experiences.</p>
+            </div>
+
+            <div class="card">
+                <h3>Brand Activations</h3>
+                <p>Create interactive campaigns and immersive brand experiences.</p>
+            </div>
+
+            <div class="card">
+                <h3>Media & Visibility</h3>
+                <p>Gain exposure through digital screens and prime locations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Partner With Us</h2>
+        <button class="apply">Start Collaboration</button>
+    </section>
+<script>  
+if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+    }
+
+
+    const lenis = new Lenis({
+        duration: 2,
+        direction: 'vertical',
+        smoothWheel: true,
+        smoothTouch: true
+    })
+
+
+    lenis.on('scroll', ScrollTrigger.update)
+
+    gsap.ticker.add((time) => {
+        lenis.raf(time * 1000)
+    })
+
+    gsap.ticker.lagSmoothing(0);
+
+    // Button GSAP Animations
+    const applyBtn = document.querySelector('.apply');
+    applyBtn.addEventListener('click', () => {
+         window.location.href = "loader.html?next=404.html";
+    });
+    
+      const imgContainer = document.querySelector(".imgcontainer");
+
+        function showBg(img) {
+            imgContainer.style.backgroundImage = `url(${img})`;
+            imgContainer.style.opacity = "0.7";
+            
+        }
+
+        function hideBg() {
+            imgContainer.style.opacity = "0";
+              
+        }
+        const grand = document.querySelector(".massive");
+        const riverfront = document.querySelector(".positioning");
+        const exhibition = document.querySelector(".engagement");
+
+        grand.addEventListener("mouseenter", () => showBg("assets/massive.png"));
+        grand.addEventListener("mouseleave", hideBg);
+
+        riverfront.addEventListener("mouseenter", () => showBg("assets/brand.png"));
+        riverfront.addEventListener("mouseleave", hideBg);
+
+        exhibition.addEventListener("mouseenter", () => showBg("assets/engagement.png"));
+        exhibition.addEventListener("mouseleave", hideBg);
+
+
+    gsap.from(applyBtn, {
+        duration: 1,
+        y: 30,
+        opacity: 0,
+        ease: "power3.out",
+        delay: 0.5
+    });
+    
+    // Hover animations
+    applyBtn.addEventListener('mouseenter', (e) => {
+        gsap.to(applyBtn, {
+            duration: 0.3,
+            scale: 1.05,
+            boxShadow: "0 0 40px rgba(255,255,255,0.3), 0 0 80px rgba(255,255,255,0.15)",
+            ease: "power2.out"
+        });
+    });
+    
+    applyBtn.addEventListener('mouseleave', (e) => {
+        gsap.to(applyBtn, {
+            duration: 0.3,
+            scale: 1,
+            boxShadow: "none",
+            ease: "power2.out"
+        });
+    });
+    
+    // Click animation
+    applyBtn.addEventListener('click', (e) => {
+        gsap.to(applyBtn, {
+            duration: 0.1,
+            scale: 0.95,
+            ease: "power2.inOut",
+            yoyo: true,
+            repeat: 1
+        });
+    });
+
+    // Section titles scroll animation
+    gsap.utils.toArray('.section h2').forEach((title) => {
+        gsap.from(title, {
+            scrollTrigger: {
+                trigger: title,
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            },
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            ease: "power3.out"
+        });
+    });
+
+    // Box cards scroll animation
+    gsap.utils.toArray('.box').forEach((box, i) => {
+        gsap.from(box, {
+            scrollTrigger: {
+                trigger: box,
+                start: "top 85%",
+                toggleActions: "play none none reverse"
+            },
+            duration: 0.8,
+            y: 60,
+            opacity: 0,
+            delay: i * 0.15,
+            ease: "power3.out"
+        });
+    });
+
+    // Card scroll animation
+    gsap.utils.toArray('.card').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: {
+                trigger: card,
+                start: "top 85%",
+                toggleActions: "play none none reverse"
+            },
+            duration: 0.8,
+            y: 60,
+            opacity: 0,
+            delay: i * 0.15,
+            ease: "power3.out"
+        });
+    });
+
+    // Hero content animation
+    gsap.from('.hero-content h1', {
+        duration: 1.2,
+        y: 80,
+        opacity: 0,
+        ease: "power3.out",
+        delay: 0.2
+    });
+
+    gsap.from('.hero-content p', {
+        duration: 1.2,
+        y: 50,
+        opacity: 0,
+        ease: "power3.out",
+        delay: 0.5
+    });
+
+    // CTA section animation
+    gsap.from('.cta h2', {
+        scrollTrigger: {
+            trigger: '.cta',
+            start: "top 80%"
+        },
+        duration: 1,
+        y: 40,
+        opacity: 0,
+        ease: "power3.out"
+    });</script>
+</body>
+
+</html>

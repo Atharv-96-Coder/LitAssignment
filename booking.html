@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <title>Event Capabilities</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+
+        .event-section {
+            padding: 120px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+
+        .event-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+
+        .event-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+
+        .event-header p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 500px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Venue Section */
+        .venue-section {
+            margin-bottom: 100px;
+        }
+
+        .venue-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+        }
+
+        .venue-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .venue-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+
+        }
+
+        .venue-card:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(to left,
+                    rgba(183, 83, 83, 0.025),
+                    rgba(4, 60, 38, 0.348));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+
+            border-right: 1px groove rgba(7, 83, 36, 0.553);
+        }
+
+        .venue-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+            transition: all 0.5s ease;
+        }
+
+        .venue-card:hover h4 {
+
+            background: linear-gradient(90deg, #ffffff, rgba(4, 60, 38, 0.348));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .venue-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+        }
+
+        /* Event Types Section */
+        .event-types-section {
+            margin-bottom: 100px;
+        }
+
+        .event-types-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+        }
+
+        .event-types-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .event-type {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .event-type:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(200, 180, 255, 0.15);
+        }
+
+        .event-type span {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 12px;
+            opacity: 0.7;
+        }
+
+        .event-type h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .event-type p {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 300;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-bottom: 100px;
+            padding: 60px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #fff, rgba(200, 180, 255, 0.6));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-item .label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .cta-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .event-btn {
+            padding: 16px 40px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 1.8s ease;
+        }
+
+        .event-btn:hover {
+            border-color: rgba(200, 180, 255, 0.4);
+            background: rgba(0, 0, 0, 0.05);
+            box-shadow: 0 0 30px rgba(40, 19, 118, 0.997);
+        }
+
+        .event-btn:hover::before {
+            left: 100%;
+        }
+
+        .img-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.6;
+            pointer-events: none;
+            margin: 0;
+            transition: opacity 0.8s ease-in-out;
+                filter: brightness(.55) ;
+        }
+
+        @media (max-width: 1024px) {
+            .venue-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .event-types-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-section {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .event-section {
+                padding: 80px 30px;
+            }
+
+            .venue-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-types-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-section {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .event-header h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="event-section">
+        <div class="img-container">
+        </div>
+        <div class="event-header">
+            <h2>Event Capabilities</h2>
+            <p>Create extraordinary moments at Asia's most iconic destination</p>
+        </div>
+
+        <div class="venue-section">
+            <h3>Premium Venues</h3>
+            <div class="venue-grid">
+                <div class="venue-card grand">
+                    <h4>Grand Atrium</h4>
+                    <p>Perfect for large-scale events, fashion shows, and product launches</p>
+                </div>
+                <div class="venue-card riverfront">
+                    <h4>Riverfront Space</h4>
+                    <p>Outdoor venue with stunning waterfront views and premium ambience</p>
+                </div>
+                <div class="venue-card exhibition">
+                    <h4>Exhibition Hall</h4>
+                    <p>Flexible indoor space for exhibitions, conventions, and showcases</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="event-types-section">
+            <h3>Event Expertise</h3>
+            <div class="event-types-grid">
+                <div class="event-type">
+                    <span>♪</span>
+                    <h4>Concerts</h4>
+                    <p>Live performances</p>
+                </div>
+                <div class="event-type">
+                    <span>◉</span>
+                    <h4>Product Launches</h4>
+                    <p>Global unveilings</p>
+                </div>
+                <div class="event-type">
+                    <span>▣</span>
+                    <h4>Exhibitions</h4>
+                    <p>Art & culture</p>
+                </div>
+                <div class="event-type">
+                    <span>★</span>
+                    <h4>Cultural Shows</h4>
+                    <p>Heritage events</p>
+                </div>
+            </div>
+        </div>
+        <div class="stats-section">
+            <div class="stat-item">
+                <span class="number">5000+</span>
+                <span class="label">Capacity</span>
+            </div>
+            <div class="stat-item">
+                <span class="number">50M+</span>
+                <span class="label">Visitors</span>
+            </div>
+            <div class="stat-item">
+                <span class="number">Global</span>
+                <span class="label">Audience</span>
+            </div>
+        </div>
+
+
+        <div class="cta-section">
+            <h3>Ready to Create Something Extraordinary?</h3>
+            <button class="event-btn">Request Event Booking</button>
+        </div>
+
+    </section>
+
+    <script defer>
+        const eventBtn = document.querySelector(".event-btn");
+        eventBtn.addEventListener("click", () => {
+            window.location.href = "loader.html?next=404.html"
+        });
+
+        const imgContainer = document.querySelector(".img-container");
+
+        function showBg(img) {
+            imgContainer.style.backgroundImage = `url(${img})`;
+            imgContainer.style.opacity = "0.7";
+            
+        }
+
+        function hideBg() {
+            imgContainer.style.opacity = "0";
+              
+        }
+        const grand = document.querySelector(".grand");
+        const riverfront = document.querySelector(".riverfront");
+        const exhibition = document.querySelector(".exhibition");
+
+        grand.addEventListener("mouseenter", () => showBg("assets/atrium.png"));
+        grand.addEventListener("mouseleave", hideBg);
+
+        riverfront.addEventListener("mouseenter", () => showBg("assets/sunset.png"));
+        riverfront.addEventListener("mouseleave", hideBg);
+
+        exhibition.addEventListener("mouseenter", () => showBg("assets/exhibition.png"));
+        exhibition.addEventListener("mouseleave", hideBg);
+
+
+        if (window.gsap && window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+        }
+
+
+        gsap.from('.event-header h2', {
+            scrollTrigger: {
+                trigger: '.event-header',
+                start: 'top 80%'
+            },
+            duration: 1,
+            y: 40,
+            opacity: 0,
+            ease: 'power2.out'
+        });
+
+        gsap.from('.event-header p', {
+            scrollTrigger: {
+                trigger: '.event-header',
+                start: 'top 80%'
+            },
+            duration: 1,
+            y: 30,
+            opacity: 0,
+            delay: 0.2,
+            ease: 'power2.out'
+        });
+
+
+        gsap.utils.toArray('.venue-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%'
+                },
+                duration: 1,
+                y: 50,
+                opacity: 0,
+                delay: i * 0.15,
+                ease: 'power2.out'
+            });
+        });
+
+        gsap.utils.toArray('.event-type').forEach((type, i) => {
+            gsap.from(type, {
+                scrollTrigger: {
+                    trigger: '.event-types-grid',
+                    start: 'top 85%'
+                },
+                duration: 0.8,
+                y: 40,
+                opacity: 0,
+                delay: i * 0.1,
+                ease: 'power2.out'
+            });
+        });
+
+        gsap.from('.stat-item', {
+            scrollTrigger: {
+                trigger: '.stats-section',
+                start: 'top 80%'
+            },
+            duration: 1,
+            y: 30,
+            opacity: 0,
+            stagger: 0.2,
+            ease: 'power2.out'
+        });
+
+
+        gsap.from('.cta-section h3', {
+            scrollTrigger: {
+                trigger: '.cta-section',
+                start: 'top 85%'
+            },
+            duration: 1,
+            y: 30,
+            opacity: 0,
+            ease: 'power2.out'
+        });
+
+        gsap.from('.event-btn', {
+            scrollTrigger: {
+                trigger: '.cta-section',
+                start: 'top 85%'
+            },
+            duration: 1,
+            y: 20,
+            opacity: 0,
+            delay: 0.2,
+            ease: 'power2.out'
+        });
+    </script>
+
+</body>
+
+</html>
